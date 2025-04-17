@@ -1,6 +1,6 @@
 
 import { useRef, useEffect, useState } from 'react';
-import { MapContainer, TileLayer, Rectangle, Polyline, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Polyline, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Button } from "./ui/button";
@@ -130,7 +130,7 @@ const RiskMap = ({ onAreaSelect }: RiskMapProps) => {
 
   return (
     <div className="h-[500px] w-full">
-      <div className="p-3 bg-blue-50 rounded-t-lg border-b border-blue-200">
+      <div className="p-5 bg-blue-50 rounded-t-lg border-b border-blue-200">
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-gray-400" />
@@ -160,20 +160,13 @@ const RiskMap = ({ onAreaSelect }: RiskMapProps) => {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         
-        {selectedBounds && (
-          <Rectangle
-            bounds={selectedBounds}
-            pathOptions={{ color: 'blue', weight: 2, fillOpacity: 0.1 }}
-          />
-        )}
-        
         {/* Render power lines */}
         {powerlines.map(line => (
           <Polyline
             key={line.id}
             positions={line.nodes.map(([lon, lat]) => [lat, lon])}
             pathOptions={{
-              color: 'red',
+              color: 'blue',
               weight: 3,
               opacity: 0.7
             }}

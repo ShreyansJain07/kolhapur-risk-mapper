@@ -5,6 +5,7 @@ import AreaStats from "../components/AreaStats";
 import RiskCharts from "../components/RiskCharts";
 import PCACharts from "../components/PCACharts";
 import Header from "../components/Header";
+import IndexInputs from "../components/IndexInputs";
 import 'leaflet/dist/leaflet.css';
 
 const Index = () => {
@@ -28,12 +29,18 @@ const Index = () => {
     }
   }, [selectedArea]);
 
+  const handleAnalyze = () => {
+    if (selectedArea.area > 0) {
+      setShowAnalysis(true);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
       
       <main className="container mx-auto px-4 py-6">
-        <h1 className="text-3xl font-bold mb-6 text-gray-800">Kolhapur Risk Mapper</h1>
+        <h1 className="text-3xl font-bold mb-6 text-gray-800">Powerline Risk Mapper</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           <div className="lg:col-span-2 bg-white rounded-lg shadow-md overflow-hidden">
@@ -44,6 +51,10 @@ const Index = () => {
             <AreaStats selectedArea={selectedArea} />
           </div>
         </div>
+        
+        {selectedArea.area > 0 && (
+          <IndexInputs onAnalyze={handleAnalyze} />
+        )}
         
         {showAnalysis && (
           <>

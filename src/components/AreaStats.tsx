@@ -18,8 +18,8 @@ const AreaStats = ({ selectedArea }: AreaStatsProps) => {
   
   // Sample power line details (in a real app, you'd get this from the API)
   const powerlineDetails = [
-    { voltage: "110kV", operator: "Maharashtra State Electricity", length: Math.round(powerlineLength * 0.4 * 10) / 10 },
-    { voltage: "220kV", operator: "Power Grid Corporation", length: Math.round(powerlineLength * 0.6 * 10) / 10 }
+    { voltage: "110kV", operator: "Maharashtra State Electricity", length: +(powerlineLength * 0.4).toFixed(1) },
+    { voltage: "220kV", operator: "Power Grid Corporation", length: +(powerlineLength * 0.6).toFixed(1) }
   ];
   
   return (
@@ -32,7 +32,7 @@ const AreaStats = ({ selectedArea }: AreaStatsProps) => {
             <MapPin className="h-5 w-5 text-blue-500 mr-2" />
             <div>
               <p className="text-sm text-gray-500">Selected Area</p>
-              <p className="font-medium">{area} km²</p>
+              <p className="font-medium">{area.toFixed(2)} km²</p>
             </div>
           </div>
           
@@ -40,7 +40,7 @@ const AreaStats = ({ selectedArea }: AreaStatsProps) => {
             <Ruler className="h-5 w-5 text-green-500 mr-2" />
             <div>
               <p className="text-sm text-gray-500">Powerline Length</p>
-              <p className="font-medium">{powerlineLength} km</p>
+              <p className="font-medium">{powerlineLength.toFixed(2)} km</p>
             </div>
           </div>
           
