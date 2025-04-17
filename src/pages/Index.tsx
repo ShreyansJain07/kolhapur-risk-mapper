@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import RiskMap from "../components/RiskMap";
 import AreaStats from "../components/AreaStats";
@@ -12,6 +13,20 @@ const Index = () => {
     area: 0,
     powerlineLength: 0,
   });
+  
+  const [showAnalysis, setShowAnalysis] = useState(false);
+  
+  // Show analysis automatically when area is selected
+  useEffect(() => {
+    if (selectedArea.area > 0) {
+      // Short delay to allow UI to update first
+      const timer = setTimeout(() => {
+        setShowAnalysis(true);
+      }, 500);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [selectedArea]);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -30,15 +45,19 @@ const Index = () => {
           </div>
         </div>
         
-        <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>
-          <RiskCharts />
-        </div>
-        
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Factors Analysis (PCA)</h2>
-          <PCACharts />
-        </div>
+        {showAnalysis && (
+          <>
+            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+              <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>
+              <RiskCharts />
+            </div>
+            
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Factors Analysis (PCA)</h2>
+              <PCACharts />
+            </div>
+          </>
+        )}
       </main>
     </div>
   );

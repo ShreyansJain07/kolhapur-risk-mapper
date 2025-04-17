@@ -1,7 +1,8 @@
 
 import { Card } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
-import { MapPin, Ruler, Shield } from "lucide-react";
+import { MapPin, Ruler, Shield, Zap } from "lucide-react";
+import { useState } from "react";
 
 interface AreaStatsProps {
   selectedArea: {
@@ -13,6 +14,13 @@ interface AreaStatsProps {
 
 const AreaStats = ({ selectedArea }: AreaStatsProps) => {
   const { area, powerlineLength } = selectedArea;
+  const [showDetails, setShowDetails] = useState(false);
+  
+  // Sample power line details (in a real app, you'd get this from the API)
+  const powerlineDetails = [
+    { voltage: "110kV", operator: "Maharashtra State Electricity", length: Math.round(powerlineLength * 0.4 * 10) / 10 },
+    { voltage: "220kV", operator: "Power Grid Corporation", length: Math.round(powerlineLength * 0.6 * 10) / 10 }
+  ];
   
   return (
     <div>
@@ -44,21 +52,49 @@ const AreaStats = ({ selectedArea }: AreaStatsProps) => {
             </div>
           </div>
           
-          <div className="mt-4">
+          <div className="mt-2">
+            <button 
+              onClick={() => setShowDetails(!showDetails)}
+              className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+            >
+              {showDetails ? "Hide Details" : "Show Powerline Details"}
+            </button>
+            
+            {showDetails && (
+              <div className="mt-3 space-y-2 bg-gray-50 p-3 rounded-md">
+                <h3 className="text-sm font-medium flex items-center">
+                  <Zap className="h-4 w-4 text-amber-500 mr-1" /> 
+                  Powerline Types
+                </h3>
+                
+                {powerlineDetails.map((line, index) => (
+                  <div key={index} className="text-xs bg-white p-2 rounded border border-gray-200">
+                    <div className="flex justify-between">
+                      <span className="font-medium">{line.voltage}</span>
+                      <span>{line.length} km</span>
+                    </div>
+                    <div className="text-gray-500 mt-1">{line.operator}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          
+          <div className="mt-2">
             <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-200">Region: Kolhapur</Badge>
           </div>
           
-          <div className="mt-6 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+          <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
             <p className="text-sm text-yellow-700">
-              Select an area on the map to view detailed risk analysis and predictions.
+              Viewing power lines in the selected area. Scroll down to see risk analysis.
             </p>
           </div>
         </div>
       ) : (
         <div className="text-center p-6">
-          <p className="text-gray-500">No area selected</p>
+          <p className="text-gray-500">Loading area data...</p>
           <p className="text-sm text-gray-400 mt-2">
-            Use the drawing tools on the map to select an area
+            Please wait while we fetch the power line information
           </p>
         </div>
       )}
