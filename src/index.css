@@ -98,4 +98,29 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  /* Leaflet map styles */
+  .leaflet-container {
+    z-index: 1;
+  }
+  
+  .leaflet-control {
+    z-index: 2;
+  }
+  
+  .leaflet-draw-tooltip {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    color: #333;
+    font-size: 12px;
+    padding: 4px 8px;
+    white-space: nowrap;
+    z-index: 999;
+  }
+  
+  /* Recharts hover tooltip */
+  .recharts-tooltip-wrapper {
+    z-index: 10;
+  }
 }
