@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import RiskMap from "../components/RiskMap";
 import AreaStats from "../components/AreaStats";
@@ -5,6 +6,7 @@ import RiskCharts from "../components/RiskCharts";
 import PCACharts from "../components/PCACharts";
 import Header from "../components/Header";
 import IndexInputs from "../components/IndexInputs";
+import { useRiskData } from "../hooks/useRiskData";
 import 'leaflet/dist/leaflet.css';
 
 const Index = () => {
@@ -15,6 +17,7 @@ const Index = () => {
   });
   
   const [showAnalysis, setShowAnalysis] = useState(false);
+  const { isGenerated } = useRiskData();
   
   useEffect(() => {
     if (selectedArea.area > 0) {
@@ -53,7 +56,7 @@ const Index = () => {
           <IndexInputs onAnalyze={handleAnalyze} />
         )}
         
-        {showAnalysis && (
+        {showAnalysis && isGenerated && (
           <>
             <div className="bg-white rounded-lg shadow-md p-6 mb-8" id="risk-analysis">
               <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>

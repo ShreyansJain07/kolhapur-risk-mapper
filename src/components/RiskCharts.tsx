@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, 
@@ -63,10 +64,10 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 const RiskCharts = () => {
-  const { riskData } = useRiskData();
+  const { riskData, isGenerated } = useRiskData();
   const [activeTab, setActiveTab] = useState("soil");
 
-  if (!riskData) return null;
+  if (!riskData || !isGenerated) return null;
 
   return (
     <div id="risk-analysis">

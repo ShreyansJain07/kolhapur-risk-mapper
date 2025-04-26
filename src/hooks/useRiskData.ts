@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 
 interface RiskDataPoint {
@@ -92,9 +93,11 @@ const mockRiskData: RiskData = {
 export const useRiskData = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [riskData, setRiskData] = useState<RiskData | null>(null);
+  const [isGenerated, setIsGenerated] = useState(false);
 
   const fetchRiskData = () => {
     setIsLoading(true);
+    setIsGenerated(false);
     
     // Simulate API call with timeout
     return new Promise<RiskData>((resolve) => {
@@ -104,8 +107,9 @@ export const useRiskData = () => {
     }).then((data) => {
       setRiskData(data);
       setIsLoading(false);
+      setIsGenerated(true);
     });
   };
 
-  return { riskData, isLoading, fetchRiskData };
+  return { riskData, isLoading, isGenerated, fetchRiskData };
 };
