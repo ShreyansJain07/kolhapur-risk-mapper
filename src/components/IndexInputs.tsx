@@ -12,9 +12,10 @@ import { cn } from "@/lib/utils";
 
 interface IndexInputsProps {
   onAnalyze: () => void;
+  isLoading: boolean;
 }
 
-const IndexInputs = ({ onAnalyze }: IndexInputsProps) => {
+const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   
   // State for the 7 indices
@@ -171,7 +172,13 @@ const IndexInputs = ({ onAnalyze }: IndexInputsProps) => {
         </div>
         
         <div className="mt-6">
-          <Button onClick={onAnalyze} className="w-full">Analyze Risk</Button>
+          <Button 
+            onClick={onAnalyze} 
+            className="w-full"
+            disabled={isLoading}
+          >
+            {isLoading ? "Analyzing..." : "Analyze Risk"}
+          </Button>
         </div>
       </CardContent>
     </Card>
