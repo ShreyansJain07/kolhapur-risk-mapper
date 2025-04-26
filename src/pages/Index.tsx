@@ -6,7 +6,6 @@ import RiskCharts from "../components/RiskCharts";
 import PCACharts from "../components/PCACharts";
 import Header from "../components/Header";
 import IndexInputs from "../components/IndexInputs";
-import { useRiskData } from "../hooks/useRiskData";
 import 'leaflet/dist/leaflet.css';
 
 const Index = () => {
@@ -17,10 +16,11 @@ const Index = () => {
   });
   
   const [showAnalysis, setShowAnalysis] = useState(false);
-  const { isGenerated } = useRiskData();
   
+  // Show analysis automatically when area is selected
   useEffect(() => {
     if (selectedArea.area > 0) {
+      // Short delay to allow UI to update first
       const timer = setTimeout(() => {
         setShowAnalysis(true);
       }, 500);
@@ -56,9 +56,9 @@ const Index = () => {
           <IndexInputs onAnalyze={handleAnalyze} />
         )}
         
-        {showAnalysis && isGenerated && (
+        {showAnalysis && (
           <>
-            <div className="bg-white rounded-lg shadow-md p-6 mb-8" id="risk-analysis">
+            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
               <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>
               <RiskCharts />
             </div>
