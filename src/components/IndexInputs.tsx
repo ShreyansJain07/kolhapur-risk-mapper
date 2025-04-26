@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Label } from "./ui/label";
@@ -9,6 +8,8 @@ import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useRiskData } from '../hooks/useRiskData';
+import { Loader2 } from 'lucide-react';
 
 interface IndexInputsProps {
   onAnalyze: () => void;
@@ -16,6 +17,7 @@ interface IndexInputsProps {
 
 const IndexInputs = ({ onAnalyze }: IndexInputsProps) => {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const { isLoading, fetchRiskData } = useRiskData();
   
   // State for the 7 indices
   const [indices, setIndices] = useState({
@@ -33,6 +35,17 @@ const IndexInputs = ({ onAnalyze }: IndexInputsProps) => {
       ...prev,
       [index]: value
     }));
+  };
+
+  const handleAnalyze = async () => {
+    await fetchRiskData();
+    onAnalyze();
+    
+    // Scroll to risk analysis section
+    const riskSection = document.querySelector('#risk-analysis');
+    if (riskSection) {
+      riskSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -171,7 +184,20 @@ const IndexInputs = ({ onAnalyze }: IndexInputsProps) => {
         </div>
         
         <div className="mt-6">
-          <Button onClick={onAnalyze} className="w-full">Analyze Risk</Button>
+          <Button 
+            onClick={handleAnalyze} 
+            className="w-full" 
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Analyzing Risk...
+              </>
+            ) : (
+              'Analyze Risk'
+            )}
+          </Button>
         </div>
       </CardContent>
     </Card>

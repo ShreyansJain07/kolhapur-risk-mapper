@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import RiskMap from "../components/RiskMap";
 import AreaStats from "../components/AreaStats";
@@ -17,10 +16,8 @@ const Index = () => {
   
   const [showAnalysis, setShowAnalysis] = useState(false);
   
-  // Show analysis automatically when area is selected
   useEffect(() => {
     if (selectedArea.area > 0) {
-      // Short delay to allow UI to update first
       const timer = setTimeout(() => {
         setShowAnalysis(true);
       }, 500);
@@ -58,7 +55,7 @@ const Index = () => {
         
         {showAnalysis && (
           <>
-            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div className="bg-white rounded-lg shadow-md p-6 mb-8" id="risk-analysis">
               <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>
               <RiskCharts />
             </div>

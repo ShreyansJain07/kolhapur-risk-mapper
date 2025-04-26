@@ -1,17 +1,14 @@
-
 import { useState } from 'react';
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, 
   Tooltip, Legend, ResponsiveContainer 
 } from 'recharts';
-import { Card } from "../components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
+import { useRiskData } from '../hooks/useRiskData';
 
-// Generate dummy risk data from 2020 to 2025
 const generateRiskData = (baseValue: number, volatility: number) => {
   const data = [];
   
-  // Historical data (2020-2024)
   for (let year = 2020; year <= 2024; year++) {
     for (let quarter = 1; quarter <= 4; quarter++) {
       const value = Math.max(0, Math.min(1, 
@@ -27,7 +24,6 @@ const generateRiskData = (baseValue: number, volatility: number) => {
     }
   }
   
-  // Predicted data (2025)
   for (let quarter = 1; quarter <= 4; quarter++) {
     const value = Math.max(0, Math.min(1, 
       baseValue + (Math.random() - 0.5) * volatility * 1.5
@@ -44,7 +40,6 @@ const generateRiskData = (baseValue: number, volatility: number) => {
   return data;
 };
 
-// Generate data for all three risk types
 const soilErosionData = generateRiskData(0.4, 0.2);
 const fireRiskData = generateRiskData(0.3, 0.3);
 const radiationRiskData = generateRiskData(0.5, 0.15);
@@ -68,20 +63,13 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 const RiskCharts = () => {
+  const { riskData } = useRiskData();
   const [activeTab, setActiveTab] = useState("soil");
-  
-  // Split data into historical and predicted
-  const historicalSoilData = soilErosionData.filter(item => !item.predicted);
-  const predictedSoilData = soilErosionData.filter(item => item.predicted);
-  
-  const historicalFireData = fireRiskData.filter(item => !item.predicted);
-  const predictedFireData = fireRiskData.filter(item => item.predicted);
-  
-  const historicalRadiationData = radiationRiskData.filter(item => !item.predicted);
-  const predictedRadiationData = radiationRiskData.filter(item => item.predicted);
-  
+
+  if (!riskData) return null;
+
   return (
-    <div>
+    <div id="risk-analysis">
       <Tabs defaultValue="soil" onValueChange={setActiveTab}>
         <TabsList className="mb-6">
           <TabsTrigger value="soil">Soil Erosion Risk</TabsTrigger>
@@ -103,7 +91,7 @@ const RiskCharts = () => {
                 name="Historical Data"
                 stroke="#4f46e5" 
                 strokeWidth={2}
-                data={historicalSoilData}
+                data={riskData.soil_risk.filter(d => !d.predicted)}
                 dot={{ r: 4 }}
               />
               <Line 
@@ -112,7 +100,7 @@ const RiskCharts = () => {
                 name="Predicted Data"
                 stroke="#4f46e5" 
                 strokeWidth={2}
-                data={predictedSoilData}
+                data={riskData.soil_risk.filter(d => d.predicted)}
                 dot={{ r: 4 }}
                 strokeDasharray="5 5"
               />
@@ -144,7 +132,7 @@ const RiskCharts = () => {
                 name="Historical Data"
                 stroke="#dc2626" 
                 strokeWidth={2}
-                data={historicalFireData}
+                data={riskData.fire_risk.filter(d => !d.predicted)}
                 dot={{ r: 4 }}
               />
               <Line 
@@ -153,7 +141,7 @@ const RiskCharts = () => {
                 name="Predicted Data"
                 stroke="#dc2626" 
                 strokeWidth={2}
-                data={predictedFireData}
+                data={riskData.fire_risk.filter(d => d.predicted)}
                 dot={{ r: 4 }}
                 strokeDasharray="5 5"
               />
@@ -185,7 +173,7 @@ const RiskCharts = () => {
                 name="Historical Data"
                 stroke="#7c3aed" 
                 strokeWidth={2}
-                data={historicalRadiationData}
+                data={riskData.radiation_risk.filter(d => !d.predicted)}
                 dot={{ r: 4 }}
               />
               <Line 
@@ -194,7 +182,7 @@ const RiskCharts = () => {
                 name="Predicted Data"
                 stroke="#7c3aed" 
                 strokeWidth={2}
-                data={predictedRadiationData}
+                data={riskData.radiation_risk.filter(d => d.predicted)}
                 dot={{ r: 4 }}
                 strokeDasharray="5 5"
               />
