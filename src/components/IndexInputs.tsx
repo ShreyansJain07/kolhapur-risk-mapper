@@ -1,23 +1,34 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Calendar } from "./ui/calendar";
 import { format } from "date-fns";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface IndexInputsProps {
-  onAnalyze: () => void;
+  onAnalyze: (
+    ndwi: number,
+    cvi: number,
+    ndvi: number,
+    lst: number,
+    agbd: number,
+    evi: number,
+    treecover: number
+  ) => void;
   isLoading: boolean;
 }
 
 const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  
+
   // State for the 7 indices
   const [indices, setIndices] = useState({
     ndwi: 0.5,
@@ -26,13 +37,13 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
     lst: 0.5,
     agbd: 0.3,
     evi: 0.4,
-    treecover: 0.5
+    treecover: 0.5,
   });
 
   const handleInputChange = (index: keyof typeof indices, value: number) => {
-    setIndices(prev => ({
+    setIndices((prev) => ({
       ...prev,
-      [index]: value
+      [index]: value,
     }));
   };
 
@@ -60,7 +71,10 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
                   {date ? format(date, "PPP") : <span>Pick a date</span>}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 pointer-events-auto" align="start">
+              <PopoverContent
+                className="w-auto p-0 pointer-events-auto"
+                align="start"
+              >
                 <Calendar
                   mode="single"
                   selected={date}
@@ -82,7 +96,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.ndwi}
-              onChange={(e) => handleInputChange('ndwi', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("ndwi", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -96,7 +112,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.cvi}
-              onChange={(e) => handleInputChange('cvi', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("cvi", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -110,7 +128,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.ndvi}
-              onChange={(e) => handleInputChange('ndvi', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("ndvi", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -124,7 +144,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.lst}
-              onChange={(e) => handleInputChange('lst', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("lst", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -138,7 +160,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.agbd}
-              onChange={(e) => handleInputChange('agbd', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("agbd", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -152,7 +176,9 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.evi}
-              onChange={(e) => handleInputChange('evi', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("evi", parseFloat(e.target.value))
+              }
             />
           </div>
 
@@ -166,14 +192,26 @@ const IndexInputs = ({ onAnalyze, isLoading }: IndexInputsProps) => {
               max="1"
               step="0.1"
               value={indices.treecover}
-              onChange={(e) => handleInputChange('treecover', parseFloat(e.target.value))}
+              onChange={(e) =>
+                handleInputChange("treecover", parseFloat(e.target.value))
+              }
             />
           </div>
         </div>
-        
+
         <div className="mt-6">
-          <Button 
-            onClick={onAnalyze} 
+          <Button
+            onClick={() =>
+              onAnalyze(
+                indices.ndwi,
+                indices.cvi,
+                indices.ndvi,
+                indices.lst,
+                indices.agbd,
+                indices.evi,
+                indices.treecover
+              )
+            }
             className="w-full"
             disabled={isLoading}
           >
