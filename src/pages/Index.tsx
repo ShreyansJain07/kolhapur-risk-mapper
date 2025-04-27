@@ -5,6 +5,7 @@ import RiskCharts from "../components/RiskCharts";
 import PCACharts from "../components/PCACharts";
 import Header from "../components/Header";
 import IndexInputs from "../components/IndexInputs";
+import CurrentRiskDisplay from "../components/CurrentRiskDisplay";
 import { RiskAnalysisData } from "../types/riskData";
 import 'leaflet/dist/leaflet.css';
 
@@ -53,7 +54,7 @@ const Index = () => {
           body: JSON.stringify({
             data: [
               {
-                isodate: "2025-04-01", // You can use a dynamic date if needed
+                isodate: "2025-04-01",
                 NDWI: ndwi,
                 CVI: cvi,
                 NDVI: ndvi,
@@ -73,18 +74,21 @@ const Index = () => {
         const predictData = await response.json();
         setApiData(predictData);
 
-        const responseData = await fetch("https://sldfxmm2-5000.inc1.devtunnels.ms/data", {method:"GET"})
-        const responseJson = await responseData.json();
-        
-        setRiskData(responseJson);
+        setTimeout(async () => {
+          const responseData = await fetch("https://sldfxmm2-5000.inc1.devtunnels.ms/data", {
+            method: "GET"
+          });
+          const responseJson = await responseData.json();
+          setRiskData(responseJson);
+          setIsLoading(false);
+          if (analysisRef.current) {
+            analysisRef.current.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 5000);
       } catch (error) {
         console.error("Error fetching risk data:", error);
         setRiskData(null);
-      } finally {
         setIsLoading(false);
-        if (analysisRef.current) {
-          analysisRef.current.scrollIntoView({ behavior: "smooth" });
-        }
       }
     }
   };
@@ -112,6 +116,16 @@ const Index = () => {
         
         {showAnalysis && (
           <div ref={analysisRef}>
+            {apiData && (
+              <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+                <CurrentRiskDisplay 
+                  fireRisk={apiData.fire_risk}
+                  radiationRisk={apiData.radiation_risk}
+                  soilRisk={apiData.soil_risk}
+                />
+              </div>
+            )}
+            
             <div className="bg-white rounded-lg shadow-md p-6 mb-8">
               <h2 className="text-2xl font-semibold mb-6 text-gray-800">Risk Analysis (2020-2025)</h2>
               <RiskCharts data={riskData} isLoading={isLoading} />
