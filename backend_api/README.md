@@ -41,6 +41,7 @@ final/
 ├── scalers/              # Saved feature & target scalers
 ├── risk_data_pca.csv     # PCA-based risk dataset (input)
 ├── requirements.txt      # Python dependencies
+├── Google_Earth_Engine.js # Google Earth Engine data ingestion script
 └── README.md             # Project documentation (this file)
 ```
 
@@ -94,6 +95,17 @@ Returns historical weekly PCA-based risks and a 6-month forecast, aggregated int
   }
   ```
 
+## Google Earth Engine Script
+
+The `Google_Earth_Engine.js` file provides a Google Earth Engine script to fetch key remote sensing indices (e.g., NDVI, EVI) and export them as CSV for further analysis.
+
+**Usage:**
+1. Open the Google Earth Engine Code Editor.
+2. Create a new script and paste the contents of `Google_Earth_Engine.js`.
+3. Modify the date range, geographic region, and export settings as needed.
+4. Run the script to generate a CSV (e.g., `risk_data.csv`) and save it into the `final` directory.
+5. Rename or move the CSV to `risk_data_pca.csv` for preprocessing/training.
+
 ## Training Models
 
 If you need to retrain the LSTM models:
@@ -106,4 +118,4 @@ This will preprocess data from `risk_data_pca.csv`, train separate models per ri
 
 ## License
 
-MIT © Harshit-Jain04
+MIT Harshit-Jain04
